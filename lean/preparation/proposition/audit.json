@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Amplitudes may vanish and no entanglement or separability condition is imposed. Weight zero is omitted.",
+      "clause": "normalized-pure-state",
+      "conclusion": "All five positive weights use this same normalized witness, so the requirement is simultaneous.",
+      "definitions": "The binary words index the computational basis of the five-fold tensor power of the complex two-space.",
+      "dependencies": "Equation Twenty-One defines the range by projectors onto pure states, and Section Four D takes five qubits.",
+      "hypotheses": "The finite sum of squared complex moduli equals one, which is the normalization of a pure state vector.",
+      "nonvacuity": "The vector supported at the all-zero word with amplitude one satisfies the normalization condition.",
+      "quantifiers": "The attainable-side witness is a single complex amplitude function on length-five binary words.",
+      "scope_and_credit": "This clause describes pure states of the whole five-qubit system in the authors’ Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Label zero contributes the identity entry. The diagonal and off-diagonal branches include all binary entries.",
+      "clause": "pauli-strings",
+      "conclusion": "Multiplying the five single-qubit entries gives the corresponding entry of the Pauli tensor product.",
+      "definitions": "The four branches give the identity and the Pauli matrices X, Y and Z. The upper off-diagonal entry of Y is minus the imaginary unit.",
+      "dependencies": "Equation One specifies the Pauli tensor product and the four available single-qubit labels.",
+      "hypotheses": "The row and column index sets are binary and the label set has exactly four elements.",
+      "nonvacuity": "The zero label at every site gives the identity tensor, and the all-three word gives the tensor of five Z matrices.",
+      "quantifiers": "Each of the five tensor positions has one Pauli label, and each entry has a binary row and column.",
+      "scope_and_credit": "The Pauli convention is a definition used by the paper. The registered original claim is about the resulting range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity factors are counted as weight zero at their sites, while the final range vector uses weights one through five.",
+      "clause": "sector-length",
+      "conclusion": "The modulus squared of the expectation is the square of the real Pauli coefficient, exactly as in Equation Four.",
+      "definitions": "The filter counts the nonzero labels. The double sum conjugates the row amplitude and multiplies by the column amplitude.",
+      "dependencies": "Equations One, Two and Four give the Pauli strings, trace coefficients and sum of squared coefficients.",
+      "hypotheses": "The vector in the attainable-side witness has unit norm. Hermiticity makes each Pauli expectation real.",
+      "nonvacuity": "For the all-zero basis vector, a word with one Z and four identities supplies a nonzero term at weight one.",
+      "quantifiers": "For each weight, the sum uses every length-five Pauli word with that weight and every computational-basis row and column.",
+      "scope_and_credit": "This is the whole-system sector length. It uses neither subsystem reduction nor a time-reversal objective.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closed boundary consists of first coordinate zero, second coordinate twice the first, or second coordinate ten.",
+      "clause": "closed-inequalities",
+      "conclusion": "The first coordinate lies from zero through five and the second lies from twice the first through ten.",
+      "definitions": "The Lean indices zero and one refer to the first and second paper coordinates.",
+      "dependencies": "Equation Fifty-Four and the purple triangle in Figure One specify these inequalities.",
+      "hypotheses": "The coordinates are real and the inequalities include equality at every endpoint.",
+      "nonvacuity": "The first two coordinates can both be zero, with the remaining values determined by the three affine equations.",
+      "quantifiers": "The four inequalities are tested on the first and second coordinates of every candidate real five-vector.",
+      "scope_and_credit": "The paper gives pure-state families for all three edges in Section Four D and states the full range equality separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same equalities apply at vertices and on edges, including the vertex with first coordinate five and second coordinate ten.",
+      "clause": "affine-identities",
+      "conclusion": "The third coordinate is ten plus twice the first minus the second. The fourth is fifteen minus the second. The fifth is six minus three times the first plus the second.",
+      "definitions": "Lean uses indices two through four for sectors three through five and preserves their affine expressions.",
+      "dependencies": "Equation Fifty-One gives these three affine constraints and Equation Fifty-Four gives the allowed first two coordinates.",
+      "hypotheses": "These are simultaneous equalities of real numbers throughout the region specified by the closed inequalities.",
+      "nonvacuity": "At first and second coordinates both zero, the remaining coordinates are ten, fifteen and six.",
+      "quantifiers": "The third, fourth and fifth coordinates are fixed by the first two for every point of the comparison polytope.",
+      "scope_and_credit": "These equalities describe the specific comparison polytope in Conjecture One of Serrano-Ensástiga, Giraud and Martin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal quantifier includes the vertices and all edges, as well as every point in the relative interior.",
+      "clause": "joint-range-equality",
+      "conclusion": "The biconditional asserts both containment of the attainable range and pure-state realization of every point of the polytope.",
+      "definitions": "The left side is membership in the joint pure-state range and the right side is membership in the specified polytope.",
+      "dependencies": "Equation Twenty-One supplies membership in the range, Equations Fifty-One and Fifty-Four give the region, and Conjecture One asserts equality.",
+      "hypotheses": "Purity and normalization are the state requirements. The right side combines four closed inequalities and three affine equalities.",
+      "nonvacuity": "The article lists the product state at the vertex with first two coordinates five and ten, so the domains are nonempty.",
+      "quantifiers": "For each real five-vector, the existential quantifier ranges over one normalized complex vector and all five coordinate equations use it.",
+      "scope_and_credit": "Theorem One proves the forward direction and Section Four D constructs boundary states. The authors report numerical evidence for realization across the region, including its relative interior.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d4ec2c92f8265be8447dd16fc29000c8536d8e06fc7a2f9c6b2f69cadf8f30f3",
+  "repository": "lean4human/L4H-20261211-190713-2A26-FiveQubitSectorLengthPolytope",
+  "reviewer_operation": "site-review-O5GZ35BEMmZZEs8tyZXsbdYDLjtPQW5-Se-LwgH2PLA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equations One, Two, Four and Twenty-One specify the Pauli tensor products, their real expectation coefficients, the five sector sums and the pure-state numerical range. Equations Fifty-One and Fifty-Four describe the comparison triangle. The third coordinate is nonnegative because the second is at most ten. The fourth is at least five by the same upper bound. The fifth is at least six minus the first coordinate because the second is at least twice the first, so the fifth is at least one. Conjecture One asserts equality. The pointwise Lean biconditional includes containment and realization of every point by a single normalized pure state. Theorem One supplies containment and Section Four D supplies the three edges, with numerical evidence for the relative interior.",
+  "source_digest": "76a35a6123ad2dbc8202eb815a195c83f00713405fb24f0ebabee3161883c414",
+  "target_id": "proposition"
+}

@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The system consists of five qubits in a normalized pure state. The sector lengths refer to the whole system, with $S_0$ omitted from the vector.",
+      "id": "normalized-pure-state",
+      "lean_fragment": "    (∃ ψ : (Fin 5 → Fin 2) → ℂ,\n      Finset.sum Finset.univ (fun x => ‖ψ x‖ ^ 2) = 1 ∧\n        ∀ m : Fin 5, s m = sectorLength ψ (m.val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma_\\mu=\\bigotimes_{i=1}^5\\sigma_{\\mu_i}.\n$$\nHere $\\sigma_0=I$, $\\sigma_1=X$, $\\sigma_2=Y$, and $\\sigma_3=Z$, where $X,Y,Z$ are the Pauli matrices. The weight $\\operatorname{wt}(\\mu)$ counts the nonzero entries in $\\mu$. The Pauli strings are Hermitian, so their expectation values are real.",
+      "id": "pauli-strings",
+      "lean_fragment": "  let pauliEntry : Fin 4 → Fin 2 → Fin 2 → ℂ := fun a r c =>\n    if a = 0 then\n      if r = c then 1 else 0\n    else if a = 1 then\n      if r = c then 0 else 1\n    else if a = 2 then\n      if r = c then 0 else if r = 0 then -Complex.I else Complex.I\n    else\n      if r ≠ c then 0 else if r = 0 then 1 else -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a unit vector $\\psi\\in(\\mathbb C^2)^{\\otimes 5}$ and $m\\in\\{1,2,3,4,5\\}$, define its sector length by\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^5\\\\\\operatorname{wt}(\\mu)=m}}\n\\left|\\langle\\psi,\\sigma_\\mu\\psi\\rangle\\right|^2,\\qquad\n\\sigma_\\mu=\\bigotimes_{i=1}^5\\sigma_{\\mu_i}.\n$$\nHere $\\sigma_0=I$, $\\sigma_1=X$, $\\sigma_2=Y$, and $\\sigma_3=Z$, where $X,Y,Z$ are the Pauli matrices. The weight $\\operatorname{wt}(\\mu)$ counts the nonzero entries in $\\mu$. The Pauli strings are Hermitian, so their expectation values are real.",
+      "id": "sector-length",
+      "lean_fragment": "  let sectorLength (ψ : (Fin 5 → Fin 2) → ℂ) (m : ℕ) : ℝ :=\n    Finset.sum\n      (Finset.univ.filter fun word : Fin 5 → Fin 4 =>\n        (Finset.univ.filter fun i : Fin 5 => word i ≠ 0).card = m)\n      (fun word =>\n        ‖Finset.sum Finset.univ (fun x : Fin 5 → Fin 2 =>\n          Finset.sum Finset.univ (fun y : Fin 5 → Fin 2 =>\n            star (ψ x) *\n              Finset.prod Finset.univ (fun i : Fin 5 => pauliEntry (word i) (x i) (y i)) *\n              ψ y))‖ ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0\\le s_1\\le 5,\\qquad 2s_1\\le s_2\\le 10,\\\\",
+      "id": "closed-inequalities",
+      "lean_fragment": "0 ≤ s 0 ∧ s 0 ≤ 5 ∧ 2 * s 0 ≤ s 1 ∧ s 1 ≤ 10",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s_3=10+2s_1-s_2,\\qquad\ns_4=15-s_2,\\qquad\ns_5=6-3s_1+s_2 .",
+      "id": "affine-identities",
+      "lean_fragment": "s 2 = 10 + 2 * s 0 - s 1 ∧\n        s 3 = 15 - s 1 ∧\n        s 4 = 6 - 3 * s 0 + s 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal S$ be the set of vectors $(S_1(\\psi),\\ldots,S_5(\\psi))$ obtained as $\\psi$ ranges over all unit vectors. Prove that $\\mathcal S$ equals the polytope $\\mathcal R$ consisting of all $(s_1,s_2,s_3,s_4,s_5)\\in\\mathbb R^5$ satisfying\n$$\n\\begin{gathered}\n0\\le s_1\\le 5,\\qquad 2s_1\\le s_2\\le 10,\\\\\ns_3=10+2s_1-s_2,\\qquad\ns_4=15-s_2,\\qquad\ns_5=6-3s_1+s_2 .\n\\end{gathered}\n$$\n\nThe equality requires a pure state for every point of $\\mathcal R$, including every point of its relative interior.",
+      "id": "joint-range-equality",
+      "lean_fragment": "  ∀ s : Fin 5 → ℝ,\n    (∃ ψ : (Fin 5 → Fin 2) → ℂ,\n      Finset.sum Finset.univ (fun x => ‖ψ x‖ ^ 2) = 1 ∧\n        ∀ m : Fin 5, s m = sectorLength ψ (m.val + 1)) ↔\n      0 ≤ s 0 ∧ s 0 ≤ 5 ∧ 2 * s 0 ≤ s 1 ∧ s 1 ≤ 10 ∧\n        s 2 = 10 + 2 * s 0 - s 1 ∧\n        s 3 = 15 - s 1 ∧\n        s 4 = 6 - 3 * s 0 + s 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-66a799cfbdfb351feeb902379df36f416ef678ba",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture One asserts that the joint range is the triangle given by the paper’s closed inequalities and affine equations. It requires one normalized pure state realizing all five coordinates at each point, including every point in the relative interior.",
+      "credit": "Eduardo Serrano-Ensástiga, Olivier Giraud and John Martin pose Conjecture One in the second arXiv version. Their Theorem One proves containment, and they construct pure states covering all three edges. They report numerical evidence for realization throughout the region.",
+      "motivation": "The five sector lengths summarize correlations of different weights in a pure five-qubit state. Knowing their joint range would determine exactly which five lengths can occur together.",
+      "statement": "For a unit vector $\\psi\\in(\\mathbb C^2)^{\\otimes 5}$ and $m\\in\\{1,2,3,4,5\\}$, define its sector length by\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^5\\\\\\operatorname{wt}(\\mu)=m}}\n\\left|\\langle\\psi,\\sigma_\\mu\\psi\\rangle\\right|^2,\\qquad\n\\sigma_\\mu=\\bigotimes_{i=1}^5\\sigma_{\\mu_i}.\n$$\nHere $\\sigma_0=I$, $\\sigma_1=X$, $\\sigma_2=Y$, and $\\sigma_3=Z$, where $X,Y,Z$ are the Pauli matrices. The weight $\\operatorname{wt}(\\mu)$ counts the nonzero entries in $\\mu$. The Pauli strings are Hermitian, so their expectation values are real.\n\nLet $\\mathcal S$ be the set of vectors $(S_1(\\psi),\\ldots,S_5(\\psi))$ obtained as $\\psi$ ranges over all unit vectors. Prove that $\\mathcal S$ equals the polytope $\\mathcal R$ consisting of all $(s_1,s_2,s_3,s_4,s_5)\\in\\mathbb R^5$ satisfying\n$$\n\\begin{gathered}\n0\\le s_1\\le 5,\\qquad 2s_1\\le s_2\\le 10,\\\\\ns_3=10+2s_1-s_2,\\qquad\ns_4=15-s_2,\\qquad\ns_5=6-3s_1+s_2 .\n\\end{gathered}\n$$\n\nThe equality requires a pure state for every point of $\\mathcal R$, including every point of its relative interior.",
+      "title": "The five-qubit sector-length polytope conjecture"
+    },
+    "zh": {
+      "contribution": "猜想一断言联合可达域等于论文给定的闭不等式和仿射等式所确定的三角形。该三角形的每一点都须由同一个归一化纯态同时实现全部五个坐标，量词覆盖相对内部。",
+      "credit": "Eduardo Serrano-Ensástiga、Olivier Giraud 与 John Martin 在第二版预印本中提出猜想一。论文的定理一证明纯态可达域包含在多面体内。第四节 D 小节构造了实现多面体三条边上各点的纯态。该版论文报告了整个多面体可由纯态实现的数值证据。",
+      "motivation": "五个扇区长度概括五比特纯态在各个权重下的关联。刻画它们的联合可达域，就能判定哪些长度能够同时出现在同一个纯态中。",
+      "statement": "对单位向量 $\\psi\\in(\\mathbb C^2)^{\\otimes 5}$ 和 $m\\in\\{1,2,3,4,5\\}$，定义扇区长度\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^5\\\\\\operatorname{wt}(\\mu)=m}}\n\\left|\\langle\\psi,\\sigma_\\mu\\psi\\rangle\\right|^2,\\qquad\n\\sigma_\\mu=\\bigotimes_{i=1}^5\\sigma_{\\mu_i}.\n$$\n其中 $\\sigma_0=I$，$\\sigma_1=X$，$\\sigma_2=Y$，$\\sigma_3=Z$，而 $X,Y,Z$ 是泡利矩阵。权重 $\\operatorname{wt}(\\mu)$ 是 $\\mu$ 中非零项的个数。泡利字符串是厄米算符，因此其期望值为实数。\n\n令 $\\mathcal S$ 为 $\\psi$ 遍历所有单位向量时所得向量 $(S_1(\\psi),\\ldots,S_5(\\psi))$ 的集合。证明 $\\mathcal S$ 等于多面体 $\\mathcal R$，其中 $\\mathcal R$ 由所有满足下列条件的 $(s_1,s_2,s_3,s_4,s_5)\\in\\mathbb R^5$ 组成。\n$$\n\\begin{gathered}\n0\\le s_1\\le 5,\\qquad 2s_1\\le s_2\\le 10,\\\\\ns_3=10+2s_1-s_2,\\qquad\ns_4=15-s_2,\\qquad\ns_5=6-3s_1+s_2 .\n\\end{gathered}\n$$\n\n该等式要求多面体 $\\mathcal R$ 中的每一点均由一个纯态实现，包括其相对内部的所有点。",
+      "title": "五比特扇区长度可达域的多面体猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190713-2A26-FiveQubitSectorLengthPolytope",
+  "review_scope": {
+    "boundary_cases": "All inequalities are weak. Theorem One gives containment and Section Four D realizes the left, oblique and top edges by pure-state families.",
+    "correspondence": {
+      "conclusion": "Equality requires both that every normalized pure state gives a point in the polytope and that each point is realized by a single such state.",
+      "correspondence": "Lean models the tensor-product basis with five binary indices, computes the Pauli expectation using conjugation, and expresses equality of sets with a pointwise biconditional.",
+      "definitions": "Equations One, Two, Four and Twenty-One define the Pauli strings, their coefficients, the sector lengths and the joint range of pure states.",
+      "hypotheses": "The state is a normalized complex vector with five binary tensor factors. The coordinates represent sectors one through five of the entire system.",
+      "reviewer": "site-review-O5GZ35BEMmZZEs8tyZXsbdYDLjtPQW5-Se-LwgH2PLA",
+      "scope": "The claim concerns five qubits throughout the closed region in Equations Fifty-One and Fifty-Four, including its relative interior.",
+      "source_statement": "Page eight of the second arXiv version states in Conjecture One that the pure-state sector-length range for five qubits equals the polytope."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib, defines the Pauli entries and sector computation locally, and states one proposition. Its mathematical source is the second arXiv version of the paper.",
+    "domains": "States are normalized complex amplitude vectors on thirty-two computational basis words. Points are five real coordinates for the five positive weights.",
+    "nonvacuity": "The computational basis vector indexed by the all-zero word is normalized and gives the product-state vertex listed in Table One of the paper.",
+    "preparer": "site-publication-66a799cfbdfb351feeb902379df36f416ef678ba",
+    "reviewer": "site-review-O5GZ35BEMmZZEs8tyZXsbdYDLjtPQW5-Se-LwgH2PLA",
+    "source_sha256": "76a35a6123ad2dbc8202eb815a195c83f00713405fb24f0ebabee3161883c414",
+    "target_digest": "5f135093e7de20c1ee6fd8e7d42b516ee66e2b2c092fa2d9d1c5406ad3e17b31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eduardo Serrano-Ensástiga",
+      "Olivier Giraud",
+      "John Martin"
+    ],
+    "locator": "Section Four, subsection D, Conjecture One on page eight, with Equations Fifty-One and Fifty-Four on page seven.",
+    "path": "README.md",
+    "prior_credit": "Theorem One proves containment in the polytope. In Section Four, subsection D, the authors construct pure states realizing all three edges. The paragraph preceding Conjecture One reports numerical evidence for realization throughout the polytope.",
+    "revision": "66a799cfbdfb351feeb902379df36f416ef678ba",
+    "sha256": "76a35a6123ad2dbc8202eb815a195c83f00713405fb24f0ebabee3161883c414"
+  },
+  "source_digest": "76a35a6123ad2dbc8202eb815a195c83f00713405fb24f0ebabee3161883c414",
+  "sources": {
+    "README.md": {
+      "sha256": "76a35a6123ad2dbc8202eb815a195c83f00713405fb24f0ebabee3161883c414"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let pauliEntry : Fin 4 → Fin 2 → Fin 2 → ℂ := fun a r c =>\n    if a = 0 then\n      if r = c then 1 else 0\n    else if a = 1 then\n      if r = c then 0 else 1\n    else if a = 2 then\n      if r = c then 0 else if r = 0 then -Complex.I else Complex.I\n    else\n      if r ≠ c then 0 else if r = 0 then 1 else -1\n  let sectorLength (ψ : (Fin 5 → Fin 2) → ℂ) (m : ℕ) : ℝ :=\n    Finset.sum\n      (Finset.univ.filter fun word : Fin 5 → Fin 4 =>\n        (Finset.univ.filter fun i : Fin 5 => word i ≠ 0).card = m)\n      (fun word =>\n        ‖Finset.sum Finset.univ (fun x : Fin 5 → Fin 2 =>\n          Finset.sum Finset.univ (fun y : Fin 5 → Fin 2 =>\n            star (ψ x) *\n              Finset.prod Finset.univ (fun i : Fin 5 => pauliEntry (word i) (x i) (y i)) *\n              ψ y))‖ ^ 2)\n  ∀ s : Fin 5 → ℝ,\n    (∃ ψ : (Fin 5 → Fin 2) → ℂ,\n      Finset.sum Finset.univ (fun x => ‖ψ x‖ ^ 2) = 1 ∧\n        ∀ m : Fin 5, s m = sectorLength ψ (m.val + 1)) ↔\n      0 ≤ s 0 ∧ s 0 ≤ 5 ∧ 2 * s 0 ≤ s 1 ∧ s 1 ≤ 10 ∧\n        s 2 = 10 + 2 * s 0 - s 1 ∧\n        s 3 = 15 - s 1 ∧\n        s 4 = 6 - 3 * s 0 + s 1\n",
+    "state": "preparing",
+    "target_digest": "5f135093e7de20c1ee6fd8e7d42b516ee66e2b2c092fa2d9d1c5406ad3e17b31"
+  },
+  "target_id": "proposition"
+}
