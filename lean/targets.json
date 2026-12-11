@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190713-2A26-FiveQubitSectorLengthPolytope",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a unit vector $\\psi\\in(\\mathbb C^2)^{\\otimes 5}$ and $m\\in\\{1,2,3,4,5\\}$, define its sector length by\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^5\\\\\\operatorname{wt}(\\mu)=m}}\n\\left|\\langle\\psi,\\sigma_\\mu\\psi\\rangle\\right|^2,\\qquad\n\\sigma_\\mu=\\bigotimes_{i=1}^5\\sigma_{\\mu_i}.\n$$\nHere $\\sigma_0=I$, $\\sigma_1=X$, $\\sigma_2=Y$, and $\\sigma_3=Z$, where $X,Y,Z$ are the Pauli matrices. The weight $\\operatorname{wt}(\\mu)$ counts the nonzero entries in $\\mu$. The Pauli strings are Hermitian, so their expectation values are real.\n\nLet $\\mathcal S$ be the set of vectors $(S_1(\\psi),\\ldots,S_5(\\psi))$ obtained as $\\psi$ ranges over all unit vectors. Prove that $\\mathcal S$ equals the polytope $\\mathcal R$ consisting of all $(s_1,s_2,s_3,s_4,s_5)\\in\\mathbb R^5$ satisfying\n$$\n\\begin{gathered}\n0\\le s_1\\le 5,\\qquad 2s_1\\le s_2\\le 10,\\\\\ns_3=10+2s_1-s_2,\\qquad\ns_4=15-s_2,\\qquad\ns_5=6-3s_1+s_2 .\n\\end{gathered}\n$$\n\nThe equality requires a pure state for every point of $\\mathcal R$, including every point of its relative interior.",
+          "title": "The five-qubit sector-length polytope conjecture",
+          "value": "This equality would give an exact test for which five sector lengths can occur together in a pure five-qubit state."
+        },
+        "zh": {
+          "statement": "对单位向量 $\\psi\\in(\\mathbb C^2)^{\\otimes 5}$ 和 $m\\in\\{1,2,3,4,5\\}$，定义扇区长度\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^5\\\\\\operatorname{wt}(\\mu)=m}}\n\\left|\\langle\\psi,\\sigma_\\mu\\psi\\rangle\\right|^2,\\qquad\n\\sigma_\\mu=\\bigotimes_{i=1}^5\\sigma_{\\mu_i}.\n$$\n其中 $\\sigma_0=I$，$\\sigma_1=X$，$\\sigma_2=Y$，$\\sigma_3=Z$，而 $X,Y,Z$ 是泡利矩阵。权重 $\\operatorname{wt}(\\mu)$ 是 $\\mu$ 中非零项的个数。泡利字符串是厄米算符，因此其期望值为实数。\n\n令 $\\mathcal S$ 为 $\\psi$ 遍历所有单位向量时所得向量 $(S_1(\\psi),\\ldots,S_5(\\psi))$ 的集合。证明 $\\mathcal S$ 等于多面体 $\\mathcal R$，其中 $\\mathcal R$ 由所有满足下列条件的 $(s_1,s_2,s_3,s_4,s_5)\\in\\mathbb R^5$ 组成。\n$$\n\\begin{gathered}\n0\\le s_1\\le 5,\\qquad 2s_1\\le s_2\\le 10,\\\\\ns_3=10+2s_1-s_2,\\qquad\ns_4=15-s_2,\\qquad\ns_5=6-3s_1+s_2 .\n\\end{gathered}\n$$\n\n该等式要求多面体 $\\mathcal R$ 中的每一点均由一个纯态实现，包括其相对内部的所有点。",
+          "title": "五比特扇区长度可达域的多面体猜想",
+          "value": "这一等式将给出精确判据，判定五个扇区长度能否同时出现在同一个五比特纯态中。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eduardo Serrano-Ensástiga",
+          "Olivier Giraud",
+          "John Martin"
+        ],
+        "locator": "Section Four, subsection D, Conjecture One on page eight, with Equations Fifty-One and Fifty-Four on page seven.",
+        "path": "README.md",
+        "prior_credit": "Theorem One proves containment in the polytope. In Section Four, subsection D, the authors construct pure states realizing all three edges. The paragraph preceding Conjecture One reports numerical evidence for realization throughout the polytope.",
+        "revision": "66a799cfbdfb351feeb902379df36f416ef678ba",
+        "sha256": "76a35a6123ad2dbc8202eb815a195c83f00713405fb24f0ebabee3161883c414"
+      },
+      "state": "preparing",
+      "target_digest": "5f135093e7de20c1ee6fd8e7d42b516ee66e2b2c092fa2d9d1c5406ad3e17b31"
+    }
+  }
 }
