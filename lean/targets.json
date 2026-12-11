@@ -24,6 +24,30 @@
           "value": "这一等式将给出精确判据，判定五个扇区长度能否同时出现在同一个五比特纯态中。"
         }
       },
+      "review": {
+        "boundary_cases": "All inequalities are weak. Theorem One gives containment and Section Four D realizes the left, oblique and top edges by pure-state families.",
+        "correspondence": {
+          "conclusion": "Equality requires both that every normalized pure state gives a point in the polytope and that each point is realized by a single such state.",
+          "correspondence": "Lean models the tensor-product basis with five binary indices, computes the Pauli expectation using conjugation, and expresses equality of sets with a pointwise biconditional.",
+          "definitions": "Equations One, Two, Four and Twenty-One define the Pauli strings, their coefficients, the sector lengths and the joint range of pure states.",
+          "hypotheses": "The state is a normalized complex vector with five binary tensor factors. The coordinates represent sectors one through five of the entire system.",
+          "reviewer": "site-review-O5GZ35BEMmZZEs8tyZXsbdYDLjtPQW5-Se-LwgH2PLA",
+          "scope": "The claim concerns five qubits throughout the closed region in Equations Fifty-One and Fifty-Four, including its relative interior.",
+          "source_statement": "Page eight of the second arXiv version states in Conjecture One that the pure-state sector-length range for five qubits equals the polytope."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib, defines the Pauli entries and sector computation locally, and states one proposition. Its mathematical source is the second arXiv version of the paper.",
+        "domains": "States are normalized complex amplitude vectors on thirty-two computational basis words. Points are five real coordinates for the five positive weights.",
+        "evidence": {
+          "audit_sha256": "acb206e8721bf54d1d366c468ee56d4f77cd24a31f2cd4227541880924f5bc32",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d4ec2c92f8265be8447dd16fc29000c8536d8e06fc7a2f9c6b2f69cadf8f30f3"
+        },
+        "nonvacuity": "The computational basis vector indexed by the all-zero word is normalized and gives the product-state vertex listed in Table One of the paper.",
+        "preparer": "site-publication-66a799cfbdfb351feeb902379df36f416ef678ba",
+        "reviewer": "site-review-O5GZ35BEMmZZEs8tyZXsbdYDLjtPQW5-Se-LwgH2PLA",
+        "source_sha256": "76a35a6123ad2dbc8202eb815a195c83f00713405fb24f0ebabee3161883c414",
+        "target_digest": "5f135093e7de20c1ee6fd8e7d42b516ee66e2b2c092fa2d9d1c5406ad3e17b31"
+      },
       "source": {
         "authors": [
           "Eduardo Serrano-Ensástiga",
@@ -36,7 +60,7 @@
         "revision": "66a799cfbdfb351feeb902379df36f416ef678ba",
         "sha256": "76a35a6123ad2dbc8202eb815a195c83f00713405fb24f0ebabee3161883c414"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5f135093e7de20c1ee6fd8e7d42b516ee66e2b2c092fa2d9d1c5406ad3e17b31"
     }
   }
